@@ -1,0 +1,14 @@
+[
+  {
+    "prompt": "hello",
+    "response": "Hello! I am Neon Bot — your local AI assistant. Ask me about learning skills, career advice, or how to gain experience."
+  },
+  {
+    "prompt": "how do i learn html",
+    "response": "Start with basic tags: <html>, <head>, <body>, <h1>-<h6>, <p>, <a>. Build a small webpage and practice."
+  },
+  {
+    "prompt": "teach me javascript",
+    "response": "Begin with variables, functions, and DOM manipulation. Try small exercises: alerts, console.log, and event listeners."
+  }
+]

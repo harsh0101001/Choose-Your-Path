@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Path - AI Career Navigator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> 
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+    </style>
+</head>
+<body>
+
+    <!-- Cyber Grid Background -->
+    <div class="cyber-grid"></div>
+    
+    <!-- Animated Background Elements -->
+    <div class="animated-bg"></div>
+
+    <div class="container" id="main-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h1 class="logo-text neon-text">NEXUS PATH</h1>
+            </div>
+            <!-- Mode Switcher -->
+            <div class="mode-switcher" id="mode-switcher">
+                <button class="mode-btn active" data-mode="career">Career Path</button>
+                <button class="mode-btn" data-mode="study">Study Planner</button>
+            </div>
+
+            <p class="tagline">AI-Powered Career Navigation System. Illuminate your future with personalized learning paths and career recommendations.</p>
+            
+            <!-- Theme Toggle Button -->
+            <div class="theme-switcher">
+                <button class="theme-toggle-btn" id="theme-toggle">
+                    <i class="fas fa-palette"></i>
+                </button>
+                <div class="theme-options" id="theme-options">
+                    <button class="theme-option" data-theme="dark">Dark</button>
+                    <button class="theme-option" data-theme="light">Light</button>
+                    <button class="theme-option" data-theme="green">Green</button>
+                    <button class="theme-option" data-theme="red">Red</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content active" id="career-mode">
+            <!-- Input Form -->
+            <div class="form-container glass-effect">
+                <form id="career-form">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-book"></i>
+                            Academic Major
+                        </label>
+                        <input type="text" class="form-input" id="major" placeholder="e.g., Computer Science, Data Science..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-user-graduate"></i>
+                            Current GPA
+                        </label>
+                        <input type="range" class="gpa-slider" id="gpa" min="0.0" max="4.0" step="0.1" value="3.0">
+                        <div class="gpa-value neon-text" id="gpa-value">3.0</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-bolt"></i>
+                            Project Keywords
+                        </label>
+                        <div class="input-group">
+                            <input type="text" class="form-input" id="keyword-input" placeholder="Add project skills or technologies...">
+                            <button type="button" class="submit-btn" id="add-keyword" style="margin-top: 10px; padding: 8px; font-size: 1rem;">Add Keyword</button>
+                        </div>
+                        <div class="keywords-container" id="keywords-container"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-bullseye"></i>
+                            Desired Job Role
+                        </label>
+                        <input type="text" class="form-input" id="job-role" placeholder="e.g., Machine Learning Engineer, UX Designer..." required>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submit-btn">
+                        <i class="fas fa-rocket"></i> Illuminate My Path
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results Area -->
+            <div class="results-container">
+                <div class="placeholder glass-effect" id="placeholder">
+                    <i class="fas fa-rocket placeholder-icon"></i>
+                    <p class="placeholder-text">Ready to Launch Your Career?</p>
+                    <p class="placeholder-text">Fill out your profile to discover personalized recommendations</p>
+                </div>
+
+                <div class="loading glass-effect" id="loading" style="display: none;">
+                    <i class="fas fa-bolt loading-icon"></i>
+                    <h3 class="neon-text" style="color: var(--neon-cyan); margin-bottom: 10px;">Analyzing Your Profile</h3>
+                    <p style="color: #a0a0c0; margin-bottom: 20px;">Our AI is crafting your personalized career path...</p>
+                    <div class="loading-bar">
+                        <div class="loading-progress"></div>
+                    </div>
+                </div>
+
+                <div class="results-grid" id="results" style="display: none;">
+                    <!-- Analysis Summary -->
+                    <div class="analysis-summary">
+                        <div class="analysis-header">
+                            <h2 class="analysis-title">
+                                <i class="fas fa-chart-line"></i> AI Analysis Summary
+                            </h2>
+                            <div class="confidence-badge high-confidence">HIGH CONFIDENCE</div>
+                        </div>
+                        <div class="analysis-stats">
+                            <div class="stat">
+                                <span>Total Matches:</span>
+                                <span class="stat-value" id="total-matches">15</span>
+                            </div>
+                            <div class="stat">
+                                <span>Average Match Score:</span>
+                                <span class="stat-value" id="avg-match">78.5%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommended Courses -->
+                    <div>
+                        <h3 class="section-title">
+                            <i class="fas fa-graduation-cap"></i> Recommended Courses
+                        </h3>
+                        <div class="courses-grid" id="courses-grid">
+                            <!-- Course cards will be inserted here by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Career Paths & Resources -->
+                    <div class="career-resources-grid">
+                        <div class="career-paths">
+                            <h3 class="section-title">
+                                <i class="fas fa-rocket"></i> Career Paths
+                            </h3>
+                            <div id="career-paths-list">
+                                <!-- Career paths will be inserted here by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="resources">
+                            <h3 class="section-title">
+                                <i class="fas fa-users"></i> University Resources
+                            </h3>
+                            <div id="resources-list">
+                                <!-- Resources will be inserted here by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Study Planner Content -->
+        <div class="main-content" id="study-mode" style="display: none;">
+            <div class="form-container glass-effect">
+                <form id="study-plan-form">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-book-open"></i>
+                            Syllabus
+                        </label>
+                        <textarea class="form-input" id="syllabus-input" rows="10" placeholder="Paste your full syllabus here..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-calendar-alt"></i>
+                            Time Available (in days)
+                        </label>
+                        <input type="number" class="form-input" id="days-input" placeholder="e.g., 15" min="1">
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="generate-plan-btn">
+                        <i class="fas fa-cogs"></i> Generate Study Plan
+                    </button>
+                </form>
+            </div>
+
+            <div class="results-container" id="study-plan-results-container">
+                <!-- The generated plan will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Assistant -->
+    <div class="ai-assistant" id="ai-assistant">
+        <i class="fas fa-robot ai-icon"></i>
+    </div>
+
+    <div class="ai-chat" id="ai-chat">
+        <div class="chat-header">
+            <h3 class="chat-title">Neon AI Assistant</h3>
+            <button class="close-chat" id="close-chat">&times;</button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="message ai-message">
+                Hello! I'm your Neon Path AI assistant. How can I help you with your career journey?
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chat-input" placeholder="Ask me anything...">
+            <button class="chat-send" id="chat-send">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
